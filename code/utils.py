@@ -1,8 +1,10 @@
 import torch
 import numpy as np
+import pandas as pd
 import logging
 import os
 from datetime import datetime
+from scipy.spatial.distance import cdist
 
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
@@ -65,3 +67,58 @@ def evaluate_model(model, data_loader, device):
     ) 
     
     return accuracy, precision, recall, f1
+
+
+def get_all_embedding(model, data_loader, device):
+    model.eval()
+    
+    all_cell_embeddings = []
+    all_protein_embeddings = []
+    all_attn_weights = []
+
+    with torch.no_grad():
+        for x_expr, xy, labels in data_loader:
+            x_expr, xy, labels = x_expr.to(device), xy.to(device), labels.to(device)
+            cell_embeds, protein_embeds, attn_weights = model.get_embeddings(x_expr, xy)
+
+            all_cell_embeddings.append(cell_embeds)
+            all_protein_embeddings.append(protein_embeds)
+            all_attn_weights.append(attn_weights)
+
+    all_cell_embeddings = torch.cat(all_cell_embeddings, dim=0)
+    all_protein_embeddings = torch.cat(all_protein_embeddings, dim=0)
+    all_attn_weights = torch.cat(all_attn_weights, dim=0)
+
+    return all_cell_embeddings, all_protein_embeddings, all_attn_weights
+
+
+def load_adj_and_features(threshold=0.03,path = None):
+
+    unused_column = ["core","id","CellId","X","Y","Tumor"]
+    if path is None:
+        print("Please input the path of the feature file")
+        return None
+
+    feature_file = pd.read_csv(path)
+    proteins_all = list(feature_file.columns)[3:]
+    cell_list = list(feature_file.iloc[:,0])
+    location_x = np.array(feature_file['X']).reshape(-1,1)
+    location_y = -np.array(feature_file['Y']).reshape(-1,1)
+    features = feature_file.drop(unused_column, axis=1).values
+    location = np.concatenate((location_x, location_y),axis=1)
+    cell_distance = cdist(location,location, 'euclid')
+    Min = np.min(cell_distance)
+    Max = np.max(cell_distance)
+    cell_distance = (cell_distance - Min) / (Max - Min)
+    adj_threshold = np.where(cell_distance<threshold,1,0)
+
+    return location, cell_list,features,proteins_all,adj_threshold
+
+def shd_score(adj,label):
+    np.fill_diagonal(adj,0)
+    label_consistent_num = 0
+    for i in range(adj.shape[0]):
+        label_ = np.where(label==label[i],1,0)
+        sum_ = adj[i,:]*label_
+        label_consistent_num += sum_.sum()
+    return label_consistent_num/adj.sum()

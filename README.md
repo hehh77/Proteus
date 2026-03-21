@@ -1,6 +1,6 @@
 #  Proteus
 
-## A context-aware interpretable deep learning framework for multi-level single-cell spatial proteomics analysis
+## a context-aware interpretable deep learning framework for multi-level single-cell spatial proteomics analysis
 
 ![Alt text](./fig1.png "Optional title")
 
@@ -28,6 +28,8 @@ pip install -r requirements.txt
 ### Time cost
 Typical install time on a "normal" desktop computer is about 30 minutes.
 
+
+
 ## Usage
 The utilization of Proteus involves a few key stages. Firstly, it is necessary to prepare and process spatial proteomics data. Following data preparation, the model training can be conducted. Once a model is trained, it can then be applied for further analysis and to explore potential insights from spatial proteomics data. Note that all the commands are run in the `code` folder.
 
@@ -38,7 +40,7 @@ cd ./code
 ## Dataset Pre-processing
 
 ### Data Storage and Demo Dataset
-Single-cell spatial proteomics data should be placed within the ./data/ directory. For demonstration purposes, we provide a demo version of the CODEX dataset in the ./data/CODEX/ folder due the space limit. Full dataset can be downloaded from the [MAPS Zenodo repository](https://zenodo.org/records/10067010).
+Single-cell spatial proteomics data should be placed within the ./data/ directory. For demonstration purposes, we have included the CODEX dataset, which is located in the ./data/CODEX/ folder.
 
 ### Running the Dataset Splitting Script
 Once the data is in place, the dataset splitting script needs to be executed. This script prepares the data by dividing it into training and testing sets for cross-validation.
@@ -54,6 +56,9 @@ Upon script completion, the following files and folders will be generated within
 - fold_{fold}_test: Files containing the test data for each fold.
 - cell_type_mapping: A file mapping cell types.
 
+The raw CODEX data, which was used to generate this demo dataset, can be downloaded from the 
+[MAPS Zenodo repository](https://zenodo.org/records/10067010)
+
 ### Marker Embeddings
 For the demo, pre-processed marker embeddings using ESM3, named "CODEX_marker_embeddings.npy", have been provided in the marker_embedding/ folder.
 
@@ -67,7 +72,7 @@ python main.py
 ```
 
 ### Time cost
-Expected run time for demo on a "normal" desktop computer is about 100 minutes. This duration may vary depending on the hardware specifications and the size of the dataset.
+Expected run time for demo on a "normal" desktop computer is about 300 minutes. This duration may vary depending on the hardware specifications and the size of the dataset.
 
 ### Expected Output
 Upon successful execution, the script will create a new directory under `./Result`. The directory will be named `CODEX_{timestamp}`, where `{timestamp}` represents the date and time of the run.
@@ -76,14 +81,16 @@ This directory will contain the following subfolders and files:
 - `logs`: This folder contains the logging information for the training process. It contains training.log: Records the training progress, including metrics and other relevant information for each epoch and fold.
 - `models`: This folder stores the trained model weights. It contains `fold_{fold_number}_best_model.pt`: The saved weights of the best performing model for each cross-validation fold.
 
+
+
 ## (Optional) Training on Custom Datasets: Preparation and Embedding Extraction
 For custom datasets, the following guidelines apply:
 
 ### Data Formatting:
-- Data should be pre-processed into a CSV file.
+- Data must be pre-processed into a CSV file.
 - Each row in the CSV is to represent a single cell.
 
-The columns should include:
+The columns must include:
 
 - Marker Columns: n columns, where each column represents a specific protein marker, and the corresponding cell value indicates the expression level for that marker.
 
@@ -100,6 +107,34 @@ The .npy file must contain a Python dictionary. In this dictionary:
 - The keys must be strings that exactly match the marker column names in the CSV dataset.
 - The values should be the corresponding numerical embedding arrays (e.g., NumPy arrays) extracted by ESM3 for each protein marker.
 
+
+### Marker Embedding Extraction with ESM3:
+After data formatting, embeddings for the protein markers need to be extracted using ESM3. Please refer to the official [ESM3 tutorial and repository](https://github.com/evolutionaryscale/esm) for detailed instructions on embedding extraction
+Extracted embeddings are to be saved as a .npy file.
+
+The .npy file must contain a Python dictionary. In this dictionary:
+- The keys must be strings that exactly match the marker column names in the CSV dataset.
+- The values should be the corresponding numerical embedding arrays (e.g., NumPy arrays) extracted by ESM3 for each protein marker.
+
+### Tutorial for Embedding Analysis and Visualization
+After training your model, you can use the provided Jupyter notebook tutorial to load the saved model and extract embeddings for downstream analysis. The tutorial is located in the `./tutorial` folder and demonstrates:
+
+- Loading a trained model and extracting cell-level embeddings
+- UMAP visualization of learned embeddings
+- Cell type clustering analysis
+- Distance analysis between cell type centers
+- Neighborhood diversity and purity calculations
+- Spatial heterogeneity score (SHD) analysis
+
+To use the tutorial:
+1. Navigate to the `./tutorial` folder
+2. Open `cell_level_embedding_analysis.ipynb`
+3. **Important**: Update the `saved_path` variable to point to your trained model checkpoint. Replace CODEX_XXXXXXXX_XXXXXX with your actual result directory name generated during training.
+
+The notebook provides comprehensive examples for performing various downstream analyses on the learned embeddings.
+
 ## Data Availability
-Due to the space limitation, the CODEX dataset provided in the ./data/CODEX/ folder of this repository is a demo version. The full raw CODEX, MIBI1, and MIBI2 datasets, can be downloaded from the [MAPS Zenodo repository](https://zenodo.org/records/10067010). The hIntestine dataset can be downloaded from the [DRYAD repository](https://datadryad.org/landing/show?id=doi%3A10.5061%2Fdryad.g4f4qrfrc). 
+Due to the space limitation, we used the proposed CODEX dataset as a demo dataset. The raw CODEX, MIBI1, and MIBI2 datasets, can be downloaded from the
+[MAPS Zenodo repository](https://zenodo.org/records/10067010). The hIntestine dataset can be downloaded from the
+[DRYAD repository](https://datadryad.org/landing/show?id=doi%3A10.5061%2Fdryad.g4f4qrfrc). 
 
