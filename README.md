@@ -107,15 +107,6 @@ The .npy file must contain a Python dictionary. In this dictionary:
 - The keys must be strings that exactly match the marker column names in the CSV dataset.
 - The values should be the corresponding numerical embedding arrays (e.g., NumPy arrays) extracted by ESM3 for each protein marker.
 
-
-### Marker Embedding Extraction with ESM3:
-After data formatting, embeddings for the protein markers need to be extracted using ESM3. Please refer to the official [ESM3 tutorial and repository](https://github.com/evolutionaryscale/esm) for detailed instructions on embedding extraction
-Extracted embeddings are to be saved as a .npy file.
-
-The .npy file must contain a Python dictionary. In this dictionary:
-- The keys must be strings that exactly match the marker column names in the CSV dataset.
-- The values should be the corresponding numerical embedding arrays (e.g., NumPy arrays) extracted by ESM3 for each protein marker.
-
 ### Tutorial for Embedding Analysis and Visualization
 After training your model, you can use the provided Jupyter notebook tutorial to load the saved model and extract embeddings for downstream analysis. The tutorial is located in the `./tutorial` folder and demonstrates:
 
