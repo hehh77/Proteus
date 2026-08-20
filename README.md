@@ -124,6 +124,57 @@ To use the tutorial:
 
 The notebook provides comprehensive examples for performing various downstream analyses on the learned embeddings.
 
+
+### Tutorial for Cell-Marker Interaction Matrix Analysis
+This tutorial demonstrates how to extract the cell-marker interaction matrix from a trained model and use it for downstream biological analysis, using the MIBI2 dataset. The tutorial demonstrates:
+
+- Extracting cell-marker attention scores from a trained model
+- Cell-type-level attention heatmaps across markers
+- Marker co-attention networks for representative cell clusters
+- Differential marker expression analysis
+- Pathway enrichment analysis of highly attended markers
+
+To use the tutorial:
+1. Navigate to the `./tutorial` folder
+2. Open `cell_marker_interaction_analysis.ipynb`
+3. **Important**: Update the `saved_path` variable to point to your trained model checkpoint. Replace XXXXXXXX_XXXXXX with your actual result directory name generated during training.
+
+**Interpretation note**: The cell-marker interaction matrix contains model-derived attention scores. These analyses are exploratory and intended for hypothesis generation and prioritization. Attention scores and the resulting co-attention networks should not be interpreted as direct evidence of physical protein interactions, causal regulatory dependencies, or validated disease mechanisms.
+
+### Tutorial for Marker Embedding Analysis
+This tutorial demonstrates how to extract the context-updated marker embeddings from a trained model and interpret them, using the MIBI2 dataset. The tutorial demonstrates:
+
+- Extracting initial (ESM3-derived) and context-updated marker embeddings
+- Visualizing marker embedding structure before and after training
+- Differential marker expression analysis in the tumor compartment
+- Construction of marker similarity networks from the updated embeddings
+
+To use the tutorial:
+1. Navigate to the `./tutorial` folder
+2. Open `marker_embedding_analysis.ipynb`
+3. **Important**: Update the `saved_path` variable to point to your trained model checkpoint. Replace XXXXXXXX_XXXXXX with your actual result directory name generated during training.
+
+**Interpretation note**: Markers with similar updated embeddings can be interpreted as having related model-derived roles in the supervised task for the analyzed dataset. Such proximity does not by itself demonstrate direct physical interaction, co-regulation, or causal dependency, and the two embedding spaces are projected independently, so their coordinates should not be compared point by point.
+
+
+### Tutorial for End-to-End Model Training and Output Extraction
+This tutorial demonstrates the complete Proteus workflow on the bundled CODEX demo dataset, from data preparation through to the extraction of all three model outputs. It is self-contained and requires no additional downloads. The tutorial demonstrates:
+
+- Stratified splitting of the CODEX demo dataset into training, validation, and test sets 
+- Model training with validation-based checkpoint selection
+- Evaluation on the held-out test set
+- Extraction and visualization of the three Proteus outputs: cell-level embeddings, the cell-marker interaction matrix, and updated marker embeddings
+- Export of all outputs to disk for use in downstream analysis
+
+To use the tutorial:
+1. Navigate to the `./tutorial` folder
+2. Open `end_to_end_worked_tutorial.ipynb`
+3. Run all cells. Model outputs and figures are written to `./tutorial/result/`
+
+**Note**: To keep this tutorial practical to run, the model is trained for 20 epochs. This abbreviated setting is intended to demonstrate the complete workflow and is not the recommended configuration for a scientific analysis.
+
+
+
 ## Data Availability
 Due to the space limitation, we used the proposed CODEX dataset as a demo dataset. The raw CODEX, MIBI1, and MIBI2 datasets, can be downloaded from the
 [MAPS Zenodo repository](https://zenodo.org/records/10067010). The hIntestine dataset can be downloaded from the
